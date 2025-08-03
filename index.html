@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YogurtHub - Discover the World of Yogurt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #0d1117;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-50px) translateY(-50px); }
+            100% { transform: translateX(50px) translateY(50px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(255, 107, 53, 0.1);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin: 4rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .benefit-card {
+            background: #161b22;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+            border-color: #ff6b35;
+        }
+
+        .benefit-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .benefit-card p {
+            color: #c9d1d9;
+            line-height: 1.7;
+        }
+
+        /* Types Section */
+        .types-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .type-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .type-card:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .type-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .type-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* Recipe Section */
+        .recipe-card {
+            background: #161b22;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: #ff6b35;
+        }
+
+        .recipe-header {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .recipe-content {
+            padding: 2rem;
+        }
+
+        .ingredients, .instructions {
+            margin: 1.5rem 0;
+        }
+
+        .ingredients h4, .instructions h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .ingredients ul, .instructions ol {
+            padding-left: 1.5rem;
+        }
+
+        .ingredients li, .instructions li {
+            margin: 0.5rem 0;
+            line-height: 1.6;
+        }
+
+        /* Fun Facts */
+        .facts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: rotate(2deg) scale(1.05);
+        }
+
+        .fact-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .benefits-grid,
+            .types-container,
+            .facts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🥛 YogurtHub</h1>
+            <p class="subtitle">Discover the Creamy World of Yogurt</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#types">Types</a></li>
+                <li><a href="#recipe">Recipe</a></li>
+                <li><a href="#facts">Fun Facts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="benefits" class="animate-on-scroll">
+            <h2>Health Benefits</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #c9d1d9; margin-bottom: 2rem;">
+                Yogurt is a nutritional powerhouse packed with probiotics, protein, and essential nutrients.
+            </p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>🦠 Rich in Probiotics</h3>
+                    <p>Contains beneficial bacteria that support digestive health and boost your immune system. These live cultures help maintain a healthy gut microbiome.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>💪 High in Protein</h3>
+                    <p>Excellent source of complete protein, essential for muscle building, repair, and maintaining healthy metabolism throughout the day.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🦴 Calcium & Vitamin D</h3>
+                    <p>Supports strong bones and teeth. One cup provides about 30% of your daily calcium needs, crucial for bone health at any age.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>❤️ Heart Healthy</h3>
+                    <p>May help lower blood pressure and reduce the risk of heart disease. The potassium content supports cardiovascular function.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>⚖️ Weight Management</h3>
+                    <p>High protein content helps you feel full longer, potentially supporting healthy weight management and reducing cravings.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🧠 Brain Function</h3>
+                    <p>Contains B vitamins that support brain health and may help improve mood and cognitive function through the gut-brain connection.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="types" class="animate-on-scroll">
+            <h2>Types of Yogurt</h2>
+            <div class="types-container">
+                <div class="type-card">
+                    <span class="type-emoji">🥛</span>
+                    <h3>Greek Yogurt</h3>
+                    <p>Thick, creamy, and protein-rich. Strained to remove whey, resulting in a concentrated, tangy flavor.</p>
+                </div>
+                <div class="type-card">
+                    <span class="type-emoji">🌿</span>
+                    <h3>Regular Yogurt</h3>
+                    <p>Classic smooth texture with a mild, creamy taste. Perfect for beginners and versatile for cooking.</p>
+                </div>
+                <div class="type-card">
+                    <span class="type-emoji">🥥</span>
+                    <h3>Plant-Based</h3>
+                    <p>Made from coconut, almond, or soy milk. Great for those with dairy sensitivities or following vegan diets.</p>
+                </div>
+                <div class="type-card">
+                    <span class="type-emoji">🍯</span>
+                    <h3>Flavored</h3>
+                    <p>Comes in various flavors like vanilla, berry, or honey. Choose options with less added sugar for better health.</p>
+                </div>
+                <div class="type-card">
+                    <span class="type-emoji">🧊</span>
+                    <h3>Frozen Yogurt</h3>
+                    <p>A healthier alternative to ice cream. Contains live cultures and less fat than traditional frozen desserts.</p>
+                </div>
+                <div class="type-card">
+                    <span class="type-emoji">🥤</span>
+                    <h3>Drinkable</h3>
+                    <p>Liquid yogurt perfect for on-the-go consumption. Often contains additional probiotics and comes in various flavors.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="recipe" class="animate-on-scroll">
+            <h2>Homemade Yogurt Recipe</h2>
+            <div class="recipe-card">
+                <div class="recipe-header">
+                    <h3>Simple Homemade Yogurt</h3>
+                    <p>Make delicious, creamy yogurt at home with just two ingredients!</p>
+                </div>
+                <div class="recipe-content">
+                    <div class="ingredients">
+                        <h4>Ingredients:</h4>
+                        <ul>
+                            <li>4 cups whole milk (avoid ultra-pasteurized)</li>
+                            <li>2 tablespoons plain yogurt with live cultures (starter)</li>
+                        </ul>
+                    </div>
+                    <div class="instructions">
+                        <h4>Instructions:</h4>
+                        <ol>
+                            <li>Heat milk to 180°F (82°C), stirring occasionally to prevent scorching</li>
+                            <li>Let milk cool to 110°F (43°C) - this takes about 45 minutes</li>
+                            <li>Whisk in the yogurt starter until completely smooth</li>
+                            <li>Pour into clean jars or containers</li>
+                            <li>Keep warm at 110°F for 6-12 hours (use yogurt maker, oven with light on, or warm spot)</li>
+                            <li>Refrigerate for at least 4 hours before enjoying</li>
+                            <li>Save 2 tablespoons as starter for your next batch!</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top: 1.5rem; padding: 1rem; background: #161b22; border-radius: 10px; color: #c9d1d9; border: 1px solid rgba(255, 107, 53, 0.2);">
+                        <strong style="color: #ff6b35;">Pro Tip:</strong> The longer you ferment, the tangier your yogurt will be. For Greek-style yogurt, strain through cheesecloth for 2-4 hours after refrigerating.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="facts" class="animate-on-scroll">
+            <h2>Fun Yogurt Facts</h2>
+            <div class="facts-container">
+                <div class="fact-card">
+                    <span class="fact-number">4000+</span>
+                    <p>Years ago yogurt was discovered by accident when milk was stored in pouches made from animal stomachs!</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">200+</span>
+                    <p>Different species of bacteria can be found in various types of yogurt around the world.</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">15B</span>
+                    <p>Pounds of yogurt are consumed annually in the United States alone!</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">Turkey</span>
+                    <p>The word "yogurt" comes from the Turkish word "yoğurt" meaning "to thicken".</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">1919</span>
+                    <p>The year when yogurt was first sold commercially in the United States by Isaac Carasso.</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">85%</span>
+                    <p>Of the world's population is lactose intolerant, but many can still enjoy yogurt due to its lower lactose content!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <h3>🥛 YogurtHub</h3>
+            <p>Your central hub for all things yogurt!</p>
+            <p style="margin-top: 1rem; opacity: 0.8;">Made with ❤️ for yogurt enthusiasts everywhere</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('.animate-on-scroll').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.benefit-card, .type-card, .fact-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = this.classList.contains('fact-card') ?
+                    'rotate(2deg) scale(1.05)' :
+                    this.classList.contains('type-card') ?
+                    'scale(1.05)' :
+                    'translateY(-10px)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Add staggered animation delays
+        document.querySelectorAll('.benefit-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        document.querySelectorAll('.type-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        document.querySelectorAll('.fact-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
